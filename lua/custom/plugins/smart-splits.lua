@@ -23,14 +23,20 @@ return {
     vim.keymap.set('n', '<leader><leader>k', smart_splits.swap_buf_up)
     vim.keymap.set('n', '<leader><leader>l', smart_splits.swap_buf_right)
 
-    -- Warp panes: ~/.config/skhd/warp-nav.sh calls this on ctrl+hjkl.
-    -- Returns 1 when there is no split that way, so Warp should move instead.
-    function _G.WarpNav(dir)
+    -- Warp panes: ~/.config/skhd/warp-nav.sh calls this on ctrl+hjkl,
+    -- and with mod = 'shift' on ctrl+shift+hjkl to resize.
+    -- Returns 1 when there is no split to act on, so Warp should act instead.
+    local opposite = { h = 'l', j = 'k', k = 'j', l = 'h' }
+    function _G.WarpNav(dir, mod)
+      local resize = mod == 'shift'
+      local win = vim.fn.winnr()
+      -- A split on either side can be resized, but only one that way can be moved to
+      local no_split = win == vim.fn.winnr(dir) and (not resize or win == vim.fn.winnr(opposite[dir]))
       local is_float = vim.api.nvim_win_get_config(0).relative ~= ''
-      if vim.api.nvim_get_mode().mode == 'n' and not is_float and vim.fn.winnr() == vim.fn.winnr(dir) then
+      if vim.api.nvim_get_mode().mode == 'n' and not is_float and no_split then
         return 1
       end
-      vim.api.nvim_feedkeys(vim.keycode('<C-' .. dir .. '>'), 'mt', false)
+      vim.api.nvim_feedkeys(vim.keycode((resize and '<C-S-' or '<C-') .. dir .. '>'), 'mt', false)
       return 0
     end
 

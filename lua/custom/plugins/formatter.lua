@@ -35,13 +35,13 @@ return {
       lua = { 'stylua' },
       go = { 'gopls' },
       templ = { 'templ' },
-      docker = { 'dockerfile-language-server', 'docker-compose-language-server', stop_after_first = true },
+      dockerfile = { 'dockerfmt' },
       -- Conform can also run multiple formatters sequentially
       -- python = { "isort", "black" },
       --
       -- You can use 'stop_after_first' to run the first available formatter from the list
       javascript = { 'prettierd', 'prettier', stop_after_first = true },
-      python = { 'prettierd', 'prettier', stop_after_first = true },
+      python = { 'ruff_format' },
       json = { 'prettierd', 'prettier', stop_after_first = true },
       markdown = { 'prettierd', 'prettier', stop_after_first = true },
       html = { 'prettierd', 'prettier', stop_after_first = true },

@@ -52,7 +52,7 @@ return {
             vim.api.nvim_create_autocmd('BufWritePre', {
               buffer = event.buf,
               callback = function()
-                local params = vim.lsp.util.make_range_params()
+                local params = vim.lsp.util.make_range_params(0, client.offset_encoding)
                 params.context = { only = { 'source.organizeImports' } }
                 local result = vim.lsp.buf_request_sync(0, 'textDocument/codeAction', params, 1000)
                 for _, res in pairs(result or {}) do
@@ -118,22 +118,25 @@ return {
         },
       }
 
+      vim.lsp.config('*', { capabilities = capabilities })
+      for name, server in pairs(servers) do
+        vim.lsp.config(name, server)
+      end
+
       require('mason').setup()
 
       local ensure_installed = vim.tbl_keys(servers or {})
       vim.list_extend(ensure_installed, {
         'stylua',
+        'ruff',
+        'prettierd',
+        'dockerfmt',
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
       require('mason-lspconfig').setup {
-        handlers = {
-          function(server_name)
-            local server = servers[server_name] or {}
-            server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-            require('lspconfig')[server_name].setup(server)
-          end,
-        },
+        -- ruff is only the formatter; do not start it as a linter next to pyright
+        automatic_enable = { exclude = { 'ruff' } },
       }
     end,
   },

@@ -35,6 +35,9 @@ vim.opt.swapfile = false
 
 vim.opt.termguicolors = true
 
+-- Indent once inside open brackets, matching the Python formatter
+vim.g.python_indent = { open_paren = 'shiftwidth()', closed_paren_align_last_line = false }
+
 -- [[ Basic Keymaps ]]
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
@@ -78,7 +81,7 @@ require('lazy').setup({
   -- require 'kickstart.plugins.debug',
   -- require 'kickstart.plugins.indent_line',
   -- require 'kickstart.plugins.lint',
-  -- require 'kickstart.plugins.autopairs',
+  require 'kickstart.plugins.autopairs',
   -- require 'kickstart.plugins.gitsigns',
   require 'kickstart.plugins.neo-tree',
 }, {

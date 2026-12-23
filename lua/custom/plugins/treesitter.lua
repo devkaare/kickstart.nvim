@@ -19,6 +19,11 @@ return {
         'vim',
         'vimdoc',
         'ruby',
+        'go',
+        'templ',
+        'json',
+        'css',
+        'javascript',
       }
 
       -- Enable Treesitter highlighting
@@ -28,17 +33,6 @@ return {
 
           if lang then
             pcall(vim.treesitter.start, args.buf, lang)
-          end
-        end,
-      })
-
-      -- Enable indentation (except Ruby)
-      vim.api.nvim_create_autocmd('FileType', {
-        callback = function(args)
-          if args.match ~= 'ruby' then
-            pcall(function()
-              vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-            end)
           end
         end,
       })

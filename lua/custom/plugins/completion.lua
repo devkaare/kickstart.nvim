@@ -41,6 +41,16 @@ return {
 
     luasnip.config.setup {}
 
+    -- nvim-cmp still renders docs with this function, which is deprecated and gone in Nvim 0.14.
+    -- Remove this override once nvim-cmp stops calling it.
+    ---@diagnostic disable-next-line: duplicate-set-field, deprecated
+    vim.lsp.util.stylize_markdown = function(bufnr, contents, opts)
+      local lines = vim.lsp.util._normalize_markdown(contents, { width = opts.max_width })
+      vim.api.nvim_buf_set_lines(bufnr, 0, -1, false, lines)
+      vim.treesitter.start(bufnr, 'markdown')
+      return lines
+    end
+
     require('luasnip.loaders.from_vscode').lazy_load()
     require('luasnip.loaders.from_lua').load { paths = '~/.config/nvim/lua/snippets' }
 

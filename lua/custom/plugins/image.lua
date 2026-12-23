@@ -4,7 +4,7 @@ return {
     event = 'VimEnter', -- Sets the loading event to 'VimEnter'
     opts = {
       backend = 'kitty',
-      processor = 'magick_rock', -- or "magick_cli"
+      processor = 'magick_cli', -- or "magick_rock"
       integrations = {
         markdown = {
           enabled = true,
@@ -39,9 +39,6 @@ return {
       tmux_show_only_in_active_window = false, -- auto show/hide images in the correct Tmux window (needs visual-activity off)
       hijack_file_patterns = { '*.png', '*.jpg', '*.jpeg', '*.gif', '*.webp', '*.avif' }, -- render image files as images when opened
     },
-    config = function()
-      require('image').setup()
-    end,
   },
   {},
 }
